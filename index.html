@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>สวนสานต่อ เดินชมสวนพฤกษาชาติ โรงเรียนแสนศิริอนุสรณ์</title>
+<title>สวนสานต่อ เดินชมสวนพฤกษาชาติ โรงเรียนเสนศิริอนุสรณ์</title>
 <style>
 @font-face{font-family:Plex;src:url(font/IBMPlexSansThai-SemiBold.ttf);font-weight:600}
 :root{--ink:#24301f;--soft:#56634d;--leaf:#23562d;--leaf2:#2f7139;--gold:#ffd257;--paper:#fffdf5;--line:#dfe3cb;--b:env(safe-area-inset-bottom,0px)}
@@ -79,7 +79,7 @@ textarea{width:100%;font:inherit;border:2px solid #b9c39c;border-radius:14px;pad
 @media(max-height:560px){#start .sheet{width:min(860px,100%)}.kids{margin-bottom:10px}.kids img{aspect-ratio:1.7;object-fit:contain}#start p{margin-bottom:4px}#start h1{font-size:28px}.sheet{padding:12px 22px}.how{margin-top:8px!important}.touch .act{bottom:calc(18px + var(--b))}.mini{width:112px}.stick{bottom:calc(16px + var(--b))}.card{width:min(410px,56%);left:auto;right:8px;top:8px;bottom:8px;max-height:none;border-radius:20px}}
 </style></head><body>
 <div id="w" aria-label="สวนสามมิติ"></div>
-<div id="start"><div class="sheet"><h1>สวนสานต่อ</h1><p>เดินชมสวนพฤกษาชาติ โรงเรียนแสนศิริอนุสรณ์ ตามหาต้นไม้ให้ครบ 12 ชนิด</p>
+<div id="start"><div class="sheet"><h1>สวนสานต่อ</h1><p>เดินชมสวนพฤกษาชาติ โรงเรียนเสนศิริอนุสรณ์ ตามหาต้นไม้ให้ครบ 12 ชนิด</p>
 <fieldset class="kids" id="kids"><legend>เลือกตัวละคร</legend></fieldset>
 <button class="btn go" id="go">เข้าสวน</button><p class="how" id="how"></p></div></div>
 <div class="hud" id="hud" hidden>
@@ -89,7 +89,7 @@ textarea{width:100%;font:inherit;border:2px solid #b9c39c;border-radius:14px;pad
 <div class="stick" id="stick" hidden><i></i></div></div>
 <aside class="card" id="card" hidden aria-live="polite"></aside>
 <dialog id="dlg"></dialog>
-<script src="three.js?v=5"></script><script src="data.js?v=5"></script><script src="signs.js?v=5"></script><script src="garden.js?v=5"></script>
+<script src="three.js?v=6"></script><script src="data.js?v=6"></script><script src="signs.js?v=6"></script><script src="garden.js?v=6"></script>
 <script>
 const $=i=>document.getElementById(i),ks=Object.keys(P),TT=matchMedia('(pointer:coarse)').matches||new URLSearchParams(location.search).has('touch');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -139,7 +139,7 @@ function quiz(){modal(`<h2>คำถามท้ายสวน</h2><p>ไม่
  $('qa').oninput=e=>ans.a=e.target.value;$('qb').oninput=e=>ans.b=e.target.value;$('qk').onclick=()=>{if(!ans.who||!ans.a.trim()||!ans.b.trim()){$('qe').textContent='เลือกว่าเป็นใคร และตอบให้ครบทั้ง 2 ข้อ';return}result()}}
 function result(){const c=document.createElement('canvas');c.width=1080;const g=ALIGN(c.getContext('2d')),F='Plex,"Leelawadee UI",sans-serif',wr=(t,w)=>{const o=[];for(const par of t.trim().split(/\n+/)){const s=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter('th',{granularity:'word'}).segment(par)].map(x=>x.segment):[...par];let l='';for(const x of s){if(g.measureText(l+x).width>w&&l){o.push(l.trim());l=x}else l+=x}if(l.trim())o.push(l.trim())}return o};
  g.font='600 42px '+F;const A=wr(ans.a,880),B=wr(ans.b,880),H=470+A.length*62+110+B.length*62+70;c.height=H;g.fillStyle='#23562d';g.fillRect(0,0,1080,H);g.fillStyle='#fffdf5';g.beginPath();g.roundRect(40,220,1000,H-260,40);g.fill();
- g.textBaseline='middle';g.fillStyle='#ffd257';g.font='600 76px '+F;g.fillText('สวนสานต่อ',60,90);g.fillStyle='#fff';g.font='600 36px '+F;g.fillText('โรงเรียนแสนศิริอนุสรณ์',62,164);g.textAlign='right';g.fillText(new Date().toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'}),1020,164);g.fillText(`พบต้นไม้ ${sv.got.length} จาก ${ks.length} ต้น`,1020,96);g.textAlign='left';
+ g.textBaseline='middle';g.fillStyle='#ffd257';g.font='600 76px '+F;g.fillText('สวนสานต่อ',60,90);g.fillStyle='#fff';g.font='600 36px '+F;g.fillText('โรงเรียนเสนศิริอนุสรณ์',62,164);g.textAlign='right';g.fillText(new Date().toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'}),1020,164);g.fillText(`พบต้นไม้ ${sv.got.length} จาก ${ks.length} ต้น`,1020,96);g.textAlign='left';
  let y=290;const T=(t,s,col,dy)=>{g.font=`600 ${s}px `+F;g.fillStyle=col;g.fillText(t,100,y);y+=dy};T('ผู้ชม: '+ans.who,38,'#56634d',90);T('รู้จักต้นไม้เพิ่ม',36,'#2f7d32',64);A.forEach(l=>T(l,42,'#24301f',62));y+=40;T('จะนำไปใช้',36,'#2f7d32',64);B.forEach(l=>T(l,42,'#24301f',62));
  const u=c.toDataURL('image/png');modal(`<h2>การ์ดคำตอบของฉัน</h2><img class="out" src="${u}" alt="การ์ดคำตอบ"><p>บันทึกรูปนี้ หรือแคปหน้าจอ แล้วส่งให้ทีมสวนสานต่อ</p><div class="row"><a class="btn" id="sv" href="${u}" download="สวนสานต่อ-คำตอบ.png">บันทึกรูป</a><button class="btn alt" id="bk">แก้คำตอบ</button><button class="btn alt" id="rs">เริ่มใหม่สำหรับคนถัดไป</button></div>`);
  $('bk').onclick=quiz;$('rs').onclick=()=>{sv.got.forEach(G.undone);sv.got=[];sv.seen=[];sv.yay=0;pend=false;last=null;mini();ans={who:'',a:'',b:''};save();prog();dlg.close();closeCard();G.warp('start')}}
