@@ -125,8 +125,8 @@ const KH={tea:1,adult:1,top:0xb39a63,trim:0xa48b55,low:0xa48b55},KIDS=[
  {n:'นักเรียนหญิง',hs:'tails',girl:1,bow:1,top:0xffffff,trim:0xe3e9f0,low:0x26345f},
  {...KH,n:'ครูชาย',hs:'crew',girl:0,long:1},
  {...KH,n:'ครูหญิง',hs:'bun',girl:1},
- {n:'ชาวบ้านชาย',hs:'crew',adult:1,vil:1,girl:0,long:1,top:0x35568f,trim:0x2a4678,low:0x3b3f4d},
- {n:'ชาวบ้านหญิง',hs:'bob',adult:1,vil:1,girl:1,top:0xe58aa0,trim:0xf7e3c4,low:0x6b3a7a}];
+ {n:'บุคคลทั่วไป',al:'บุคคลทั่วไป ชาย',hs:'crew',adult:1,vil:1,girl:0,long:1,top:0x35568f,trim:0x2a4678,low:0x3b3f4d},
+ {n:'บุคคลทั่วไป',al:'บุคคลทั่วไป หญิง',hs:'bob',adult:1,vil:1,girl:1,top:0xe58aa0,trim:0xf7e3c4,low:0x6b3a7a}];
 const kid=o=>{const g=new T.Group(),b=new T.Group();g.add(b);const s=M(SK,.7),t=M(o.top,.85),tr=M(o.trim,.8),l=M(o.low,.85),h=M(o.hair||HAIR,.6),k=M(0x1c1c20,.5),wh=M(0xffffff,.8);
  const leg=x=>{const q=new T.Group();q.position.set(x,.5,0);add(q,new T.CylinderGeometry(.062,.055,.34,12),s,0,-.2,0);add(q,new T.CylinderGeometry(.062,.062,.1,12),o.adult?(o.long?l:s):wh,0,-.38,0);const f=add(q,new T.SphereGeometry(.085,14,10),k,0,-.45,.03);f.scale.set(.85,.6,1.35);if(o.long)add(q,new T.CylinderGeometry(.092,.08,.44,16),l,0,-.17,0);else if(!o.girl)add(q,new T.CylinderGeometry(.09,.098,.2,14),l,0,-.04,0);b.add(q);return q};
  const L=[leg(-.095),leg(.095)];if(o.adult&&o.girl)add(b,new T.CylinderGeometry(.16,o.vil?.2:.215,o.vil?.44:.36,24),o.vil?new T.MeshStandardMaterial({roughness:.8,map:ctex(256,256,(q,w,h)=>{q.fillStyle='#6b3a7a';q.fillRect(0,0,w,h);for(let y=20;y<180;y+=34)for(let x=(y/34&1)*16;x<w+16;x+=32){q.fillStyle='#e8b84a';q.beginPath();q.moveTo(x,y-7);q.lineTo(x+7,y);q.lineTo(x,y+7);q.lineTo(x-7,y);q.fill()}q.fillStyle='#8d2f4f';q.fillRect(0,196,w,60);q.fillStyle='#f0c860';for(const y of[196,214,246])q.fillRect(0,y,w,5)})}):l,0,o.vil?.38:.42,0);else if(o.girl)add(b,new T.CylinderGeometry(.155,.25,.27,22),l,0,.47,0);else add(b,new T.CylinderGeometry(.165,.18,.14,18),l,0,.52,0);
