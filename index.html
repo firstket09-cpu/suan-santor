@@ -23,7 +23,7 @@ button{font-size:17px;color:inherit;cursor:pointer;border:0}
 .kids legend{font:600 17px Plex,sans-serif;padding:0;margin-bottom:8px}
 .kids button{padding:0;border-radius:16px;overflow:hidden;background:#e4edca;outline-offset:3px;border:4px solid transparent}
 .kids button[aria-pressed=true]{border-color:var(--leaf)}
-.kids button b{display:block;font-size:16px;line-height:1.5;padding:3px 0 4px;background:var(--paper)}.kids button[aria-pressed=true] b{background:var(--leaf);color:#fff}
+.kids button b{display:block;font-size:clamp(12.5px,3.3vw,16px);white-space:nowrap;line-height:1.6;padding:3px 0 4px;background:var(--paper)}.kids button[aria-pressed=true] b{background:var(--leaf);color:#fff}
 .kids img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
 #start .btn.go{width:100%;min-height:56px;font-size:20px}
 .how{font-size:15px;margin:14px 0 0!important}
@@ -89,7 +89,7 @@ textarea{width:100%;font:inherit;border:2px solid #b9c39c;border-radius:14px;pad
 <div class="stick" id="stick" hidden><i></i></div></div>
 <aside class="card" id="card" hidden aria-live="polite"></aside>
 <dialog id="dlg"></dialog>
-<script src="three.js?v=3"></script><script src="data.js?v=3"></script><script src="signs.js?v=3"></script><script src="garden.js?v=3"></script>
+<script src="three.js?v=5"></script><script src="data.js?v=5"></script><script src="signs.js?v=5"></script><script src="garden.js?v=5"></script>
 <script>
 const $=i=>document.getElementById(i),ks=Object.keys(P),TT=matchMedia('(pointer:coarse)').matches||new URLSearchParams(location.search).has('touch');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
