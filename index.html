@@ -48,6 +48,9 @@ dialog:has(.yay){width:min(480px,calc(100% - 20px))}
 .act{position:absolute;left:50%;bottom:calc(26px + var(--b));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;align-items:center;width:max-content;max-width:calc(100% - 24px)}
 .act .btn{min-height:54px;font-size:19px;padding:8px 28px;background:var(--gold);color:#33260a;box-shadow:0 4px 16px #1e321455}.act .btn:hover{background:#ffdf85}
 kbd{font:600 14px Plex,sans-serif;background:#33260a;color:var(--gold);border-radius:6px;padding:1px 8px;margin-left:10px}
+.two{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.act .btn.wt{background:#2f7fb8;color:#fff}.act .btn.wt:hover{background:#266c9e}.act .btn.wt kbd{background:#fff;color:#1d5680}.act .btn.wt:disabled{background:#9db9ca;color:#fff}
+.wp{background:var(--paper);border-radius:24px;padding:12px 18px 16px;width:min(400px,calc(100vw - 24px));box-shadow:0 6px 24px #1e321455;text-align:center}.wp b{display:block;line-height:1.5;margin-bottom:8px}.wp .btn{box-shadow:none}.wp .btn.alt{background:#e7edd2;color:var(--leaf);padding:8px 18px}.wp #pour{flex:1;white-space:nowrap;padding:8px 14px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ga{position:relative;height:26px;border-radius:13px;background:#dfe6d0;overflow:hidden;margin-bottom:12px}.ga i{position:absolute;top:0;bottom:0;background:#8ccf6e}.ga s{position:absolute;left:0;top:7px;bottom:7px;width:0;border-radius:0 6px 6px 0;background:#2f7fb8}.wat .stick,.wat .mini{visibility:hidden}.touch.wat .act{bottom:calc(22px + var(--b))}
 .tip{background:#24301fdd;color:#fff;border-radius:20px;padding:7px 18px;text-align:center;font-size:16px}
 .stick{position:absolute;left:22px;bottom:calc(26px + var(--b));width:124px;height:124px;border-radius:50%;background:#fffdf566;border:3px solid #fffdf5cc;touch-action:none}
 .stick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--paper);box-shadow:0 2px 8px #0005}
@@ -71,7 +74,7 @@ dialog .in h2{font-size:28px;margin-right:56px}
 .big button.p.on,.key .on{background:var(--leaf);color:#fff}.big button.p.on:before,.key .on:before{content:"";display:inline-block;width:6px;height:11px;border:solid var(--gold);border-width:0 3px 3px 0;transform:rotate(42deg);margin:0 9px 2px 1px}
 .big button.p.pl,.key .pl{background:var(--gold);color:#33260a}.big button.p.pl.on:before{border-color:var(--leaf)}
 .key{display:flex;flex-wrap:wrap;gap:6px 8px;margin:6px 0 0}.key span{font:600 14px/26px Plex,sans-serif;border-radius:13px;padding:0 11px;background:#fff;box-shadow:0 0 0 1px #cfd6b6}
-.foot{display:flex;justify-content:center;margin-top:18px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
 @media(max-width:600px){.big{width:calc(100% - 4px)}.big button.p{font-size:13.5px;padding:0 9px;height:27px;line-height:27px}.big button.p.on:before{width:5px;height:9px;margin-right:7px}dialog .in{padding:14px 16px 18px}.foot .btn{width:100%}}
 label{display:block;margin:14px 0 4px;font-family:Plex,sans-serif;font-weight:600}
 textarea{width:100%;font:inherit;border:2px solid #b9c39c;border-radius:14px;padding:10px 14px;background:#fff;color:inherit;resize:vertical;min-height:84px}
@@ -87,16 +90,18 @@ textarea{width:100%;font:inherit;border:2px solid #b9c39c;border-radius:14px;pad
 <div class="hud" id="hud" hidden>
 <div class="tl"><button class="prog" id="prog"></button><div class="vc" id="vc" hidden></div></div>
 <button class="mini" id="mini" aria-label="เปิดแผนที่ใหญ่"><img src="img/map.jpg" alt=""><span id="tks"></span><span class="me"></span></button>
-<div class="act"><div class="tip" id="tip" role="status"></div><button class="btn" id="act" hidden></button></div>
+<div class="act"><div class="tip" id="tip" role="status"></div><div class="two"><button class="btn" id="act" hidden></button><button class="btn wt" id="wat" hidden></button></div>
+<div class="wp" id="wp" hidden><b id="wh"></b><div class="ga" role="progressbar" aria-label="ปริมาณน้ำ" aria-valuemin="0" aria-valuemax="100" id="ga"><i id="gz"></i><s id="gf"></s></div><div class="two"><button class="btn wt" id="pour" disabled>กดค้างเพื่อรดน้ำ</button><button class="btn alt" id="wx">เลิกรด</button></div></div></div>
 <div class="stick" id="stick" hidden><i></i></div></div>
 <aside class="card" id="card" hidden aria-live="polite"></aside>
 <dialog id="dlg"></dialog>
-<script src="three.js?v=9"></script><script src="data.js?v=9"></script><script src="signs.js?v=9"></script><script src="garden.js?v=9"></script>
+<script src="three.js?v=14"></script><script src="data.js?v=14"></script><script src="signs.js?v=14"></script><script src="garden.js?v=14"></script>
 <script>
 const $=i=>document.getElementById(i),ks=Object.keys(P),TT=matchMedia('(pointer:coarse)').matches||new URLSearchParams(location.search).has('touch');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-const KEY='suan-santor-v1';let sv={got:[],kid:0,seen:[],yay:0};try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.got))sv={got:o.got.filter(k=>P[k]),kid:o.kid|0,seen:Array.isArray(o.seen)?o.seen.filter(k=>k=='book'||k=='sep'):[],yay:o.yay?1:0}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(sv))}catch(e){}};
+/* ทุกครั้งที่เปิดเข้าชมเริ่มสำรวจใหม่จาก 0 ไม่จำของผู้ชมคนก่อน */
+let sv={got:[],kid:0,seen:[],yay:0,wat:[]};try{localStorage.removeItem('suan-santor-v1')}catch(e){}
+const save=()=>{};
 /* ยอดเข้าชม: เพิ่ม 1 ทุกครั้งที่กดเข้าสวน ส่งแค่คำสั่งบวกหนึ่ง ไม่ส่งชื่อหรือคำตอบ นับเฉพาะบนเว็บจริง (เติม ?nocount เมื่อทดสอบ) */
 const CNT='https://abacus.jasoncameron.dev/',CK=window.CKEY||'suan-santor/visits',LIVE=window.CKEY||(location.hostname.endsWith('.github.io')&&!new URLSearchParams(location.search).has('nocount'));
 const cnt=async w=>{try{const r=await fetch(CNT+w+'/'+CK,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});if(!r.ok)return null;const n=(await r.json()).value;return Number.isFinite(n)?n:null}catch(e){return null}};
@@ -111,13 +116,22 @@ const been=k=>sv.got.includes(k)||sv.seen.includes(k);
 const ticks=nw=>[...sv.got,...sv.seen].map(k=>{const o=G.ob[k],q=G.mp(o.x,o.z,.6);return`<span class="tk${k==nw?' nw':''}" style="left:${q[0]}%;top:${q[1]}%"></span>`}).join('');
 const mini=nw=>{$('tks').innerHTML=ticks(nw)};
 function found(k){if(been(k)||!(P[k]||k=='book'||k=='sep'))return;(P[k]?sv.got:sv.seen).push(k);save();mini(k);if(!P[k])return;last=k;G.done(k);prog();const n=sv.got.length;tip(`พบ${P[k].n}แล้ว ${n} จาก ${ks.length} ต้น`,3500);if(n==ks.length&&!sv.yay){pend=true;setTimeout(yay,1200)}}
-function yay(){if(!pend||open||dlg.open||!G.S.play)return;pend=false;sv.yay=1;save();halt();
+function yay(){if(!pend||open||dlg.open||!G.S.play||G.S.wm)return;pend=false;sv.yay=1;save();halt();
  const C=['#2f7d32','#ffd257','#79b555','#e58fb4','#f08a2c'];
  modal(`${Array.from({length:22},(_,i)=>`<i class="lf" style="left:${(i*37)%100}%;--c:${C[i%5]};--t:${2.4+i%4*.5}s;--d:${i%7*.22}s;--x:${(i%5-2)*22}px"></i>`).join('')}<div class="yay"><img class="av" src="${G.PIC[sv.kid]}" alt=""><h2>ยินดีด้วย!</h2><p><b>คุณสำรวจสวนสานต่อครบ ${ks.length} ต้นแล้ว</b><br>ขอบคุณที่มาเดินเรียนรู้พรรณไม้กับพวกเรา</p><div class="row"><button class="btn" id="yq">ตอบคำถามท้ายสวน</button>${last?`<button class="btn alt" id="yi">ดูข้อมูล${P[last].n}</button>`:''}<button class="btn alt" id="yw">เดินเล่นต่อ</button></div></div>`);
  $('yq').onclick=quiz;$('yw').onclick=()=>dlg.close();if($('yi'))$('yi').onclick=()=>{dlg.close();show(last)}}
 let halt=()=>{};
-function near(k){clearTimeout(nt);if(k&&!been(k)&&G&&G.S.play)nt=setTimeout(()=>{if(G.S.near==k)found(k)},450);const a=$('act');if(!k){a.hidden=true;return}a.hidden=false;a.innerHTML=esc(P[k]?'ดูข้อมูล'+P[k].n:NAME[k])+(TT?'':'<kbd>E</kbd>')}
-function arrive(k){if(k=='map')return bigMap();if(k)show(k)}
+/* รดน้ำแบบพอดี: กดค้างให้น้ำขึ้นถึงช่วงสีเขียวแล้วปล่อย */
+let wk=null,lv=0,wi=0,wt0=0,wdone=0;const zone=k=>k=='phaengphuai'?[30,50]:[56,78];
+const ask=k=>k=='phaengphuai'?'แพงพวยทนแล้ง ใช้น้ำน้อยกว่าต้นอื่น':`รดน้ำ${P[k].n} ปล่อยเมื่อถึงช่วงสีเขียว`;
+const gauge=()=>{$('gf').style.width=lv+'%';$('ga').setAttribute('aria-valuenow',Math.round(lv))};
+function water(k){if(!P[k]||G.S.wm||open||dlg.open)return;halt();found(k);wk=k;lv=0;wdone=0;gauge();const z=zone(k);$('gz').style.left=z[0]+'%';$('gz').style.width=z[1]-z[0]+'%';$('wh').textContent=ask(k);$('pour').disabled=true;$('pour').textContent='กดค้างเพื่อรดน้ำ';$('wx').textContent='เลิกรด';$('act').hidden=$('wat').hidden=$('tip').hidden=true;$('wp').hidden=false;document.body.classList.add('wat');G.waterAt(k)}
+function dry(){if(!wk)return;pour(0,1);const k=wk;wk=null;$('wp').hidden=true;document.body.classList.remove('wat');near(G.S.near||k);setTimeout(yay,350)}
+function pour(on,quiet){clearInterval(wi);const w=G.S.wm;if(w)w.on=on;if(on){if(!w||!w.ready||wdone){if(w)w.on=0;return}wt0=performance.now();wi=setInterval(()=>{const n=performance.now();lv=Math.min(100,lv+Math.min(100,n-wt0)*.034);wt0=n;gauge();if(lv>=100)pour(0)},30);return}
+ if(quiet||!w||!w.ready||wdone||!lv)return;const z=zone(wk);if(lv<z[0])$('wh').textContent='น้ำยังไม่พอ กดค้างเติมอีกหน่อย';else if(lv>z[1]){$('wh').textContent='น้ำมากไป ไหลทิ้งเปล่า ๆ ลองใหม่อีกครั้ง';lv=0;setTimeout(gauge,500)}
+ else{wdone=1;if(!sv.wat.includes(wk))sv.wat.push(wk);save();G.thank(wk);const n=sv.wat.length;$('wh').textContent=n==ks.length?'รดน้ำพอดีครบทั้งสวนแล้ว เก่งมาก!':`พอดี! ใช้น้ำเท่าที่จำเป็น คือความพอประมาณ รดแล้ว ${n} จาก ${ks.length} ต้น`;$('pour').disabled=true;$('pour').textContent='รดน้ำแล้ว';$('wx').textContent='เดินต่อ'}}
+function near(k){if(wk)return;$('wat').hidden=!P[k];if(P[k])$('wat').innerHTML=(sv.wat.includes(k)?'รดน้ำอีกครั้ง':'รดน้ำ')+(TT?'':'<kbd>R</kbd>');clearTimeout(nt);if(k&&!been(k)&&G&&G.S.play)nt=setTimeout(()=>{if(G.S.near==k)found(k)},450);const a=$('act');if(!k){a.hidden=true;return}a.hidden=false;a.innerHTML=esc(P[k]?'ดูข้อมูล'+P[k].n:NAME[k])+(TT?'':'<kbd>E</kbd>')}
+function arrive(k){if(k=='~w'){$('pour').disabled=false;return}if(wk)return;if(k=='map')return bigMap();if(k)show(k)}
 function prog(){const n=sv.got.length;$('prog').innerHTML=`<b>พบแล้ว ${n} จาก ${ks.length} ต้น</b><span class="bar">${ks.map((k,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;$('prog').setAttribute('aria-label',`พบแล้ว ${n} จาก ${ks.length} ต้น เปิดรายการต้นไม้`)}
 function closeCard(){$('card').hidden=true;open=null;document.body.classList.remove('open');$('w').firstChild&&document.activeElement&&document.activeElement.blur();setTimeout(yay,350)}
 function show(k){open=k;found(k);const c=$('card');let h='<button class="x" id="cx">ปิด</button>';
@@ -136,7 +150,7 @@ const PIN={tako:[0,3],kaew:[5.4,0],phutkhao:[5.2,.2],phaengphuai:[4.7,-2],daorua
 function bigMap(){const[a,b]=meAt(),n=sv.got.length;
  const pin=k=>{const d=PIN[k]||[0,3.2],o=G.ob[k],q=k=='start'?G.mp(...d):G.mp(o.x+d[0],o.z+d[1]),pl=!P[k];return`<button class="p ${pl?'pl':''} ${been(k)?'on':''}" data-k="${k}" style="left:${q[0]}%;top:${q[1]}%" ${been(k)?`aria-label="${pl?{book:'หนังสือ',sep:'พอเพียง'}[k]:P[k].n} ไปมาแล้ว"`:''}>${pl?{book:'หนังสือ',sep:'พอเพียง',start:'ทางเข้า'}[k]:P[k].n}</button>`};
  modal(`<h2>แผนที่สวน</h2><p style="margin:2px 0 0">${n==ks.length?`ไปมาครบ ${n} ต้นแล้ว`:`ไปมาแล้ว ${n} จาก ${ks.length} ต้น`} แตะป้ายเพื่อไปที่นั่นทันที</p><div class="key"><span>ยังไม่พบ</span><span class="on">พบแล้ว</span><span class="pl">จุดเรียนรู้</span></div><div class="big"><img src="img/map.jpg" alt="แผนที่สวนสานต่อ มองจากด้านบน" width="1200" height="1371" style="height:auto">${[...ks,'book','sep','start'].map(pin).join('')}<span class="me" style="left:${a}%;top:${b}%;${face()}"></span></div>
- <div class="foot"><button class="btn" id="qz" ${n<3?'disabled':''}>${n<3?`พบอีก ${3-n} ต้นเพื่อตอบคำถามท้ายสวน`:'ตอบคำถามท้ายสวน'}</button></div>`);
+ <div class="foot"><button class="btn" id="qz" ${n<3?'disabled':''}>${n<3?`พบอีก ${3-n} ต้นเพื่อตอบคำถามท้ายสวน`:'ตอบคำถามท้ายสวน'}</button><button class="btn alt" id="nx">เริ่มใหม่สำหรับคนถัดไป</button></div>`);$('nx').onclick=()=>location.reload();
  dlg.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{dlg.close();closeCard();G.warp(e.dataset.k)});$('qz').onclick=quiz}
 /* คำถามท้ายสวน: ไม่ส่งข้อมูลออกไปไหน คำตอบอยู่ในเครื่องผู้ชม */
 let ans={who:'',a:'',b:''};
@@ -149,15 +163,15 @@ function result(){const c=document.createElement('canvas');c.width=1080;const g=
  g.textBaseline='middle';g.fillStyle='#ffd257';g.font='600 76px '+F;g.fillText('สวนสานต่อ',60,90);g.fillStyle='#fff';g.font='600 36px '+F;g.fillText('โรงเรียนเสนศิริอนุสรณ์',62,164);g.textAlign='right';g.fillText(new Date().toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'}),1020,164);g.fillText(`พบต้นไม้ ${sv.got.length} จาก ${ks.length} ต้น`,1020,96);g.textAlign='left';
  let y=290;const T=(t,s,col,dy)=>{g.font=`600 ${s}px `+F;g.fillStyle=col;g.fillText(t,100,y);y+=dy};T('ผู้ชม: '+ans.who,38,'#56634d',90);T('รู้จักต้นไม้เพิ่ม',36,'#2f7d32',64);A.forEach(l=>T(l,42,'#24301f',62));y+=40;T('จะนำไปใช้',36,'#2f7d32',64);B.forEach(l=>T(l,42,'#24301f',62));
  const u=c.toDataURL('image/png');modal(`<h2>การ์ดคำตอบของฉัน</h2><img class="out" src="${u}" alt="การ์ดคำตอบ"><p>บันทึกรูปนี้ หรือแคปหน้าจอ แล้วส่งให้ทีมสวนสานต่อ</p><div class="row"><a class="btn" id="sv" href="${u}" download="สวนสานต่อ-คำตอบ.png">บันทึกรูป</a><button class="btn alt" id="bk">แก้คำตอบ</button><button class="btn alt" id="rs">เริ่มใหม่สำหรับคนถัดไป</button></div>`);
- $('bk').onclick=quiz;$('rs').onclick=()=>{sv.got.forEach(G.undone);sv.got=[];sv.seen=[];sv.yay=0;pend=false;last=null;mini();ans={who:'',a:'',b:''};save();prog();dlg.close();closeCard();G.warp('start')}}
-function boot(){try{G=makeGarden($('w'),{near,arrive})}catch(e){console.error(e);$('go').disabled=true;$('how').textContent='เครื่องนี้เปิดภาพ 3 มิติไม่ได้ ลองเปิดด้วย Chrome หรือ Safari รุ่นใหม่';return}
- window.G=G;sv.got.forEach(G.done);prog();mini();if(sv.got.length==ks.length&&!sv.yay)pend=true;const kd=$('kids');sv.kid=Math.max(0,Math.min(G.KIDS.length-1,sv.kid));G.setKid(sv.kid);G.KIDS.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i==sv.kid);b.innerHTML=`<img alt="" src="${G.PIC[i]}"><b>${k.n}</b>`;b.onclick=()=>{sv.kid=i;save();G.setKid(i);kd.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j))};kd.append(b)});
+ $('bk').onclick=quiz;$('rs').onclick=()=>location.reload()}
+function boot(){try{G=makeGarden($('w'),{near,arrive,dry})}catch(e){console.error(e);$('go').disabled=true;$('how').textContent='เครื่องนี้เปิดภาพ 3 มิติไม่ได้ ลองเปิดด้วย Chrome หรือ Safari รุ่นใหม่';return}
+ window.G=G;prog();mini();const kd=$('kids');sv.kid=Math.max(0,Math.min(G.KIDS.length-1,sv.kid));G.setKid(sv.kid);G.KIDS.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i==sv.kid);b.innerHTML=`<img alt="" src="${G.PIC[i]}"><b>${k.n}</b>`;b.onclick=()=>{sv.kid=i;save();G.setKid(i);kd.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j))};kd.append(b)});
  $('how').textContent=TT?'เดินด้วยวงกลมมุมซ้าย ลากจอเพื่อมองรอบ ๆ หรือแตะต้นไม้เพื่อเดินไปหา':'เดินด้วยปุ่มลูกศรหรือ W A S D กด Shift เพื่อวิ่ง ลากเมาส์เพื่อมองรอบ ๆ หรือคลิกต้นไม้เพื่อเดินไปหา';
  $('go').onclick=()=>{if(LIVE)cnt('hit').then(n=>{if(n){vis(n);setTimeout(()=>{if(!open&&!dlg.open)tip(`ยินดีต้อนรับผู้ชมครั้งที่ ${n.toLocaleString('th-TH')}`,4500)},7200)}});$('start').hidden=true;$('hud').hidden=false;$('mini').querySelector('.me').style.backgroundImage=`url(${G.PIC[sv.kid]})`;G.S.cy=0;G.S.play=true;$('stick').hidden=!TT;document.body.classList.toggle('touch',TT);tip(TT?'เดินเข้าสวน แล้วเข้าไปใกล้ต้นไม้':'กดลูกศรขึ้นเพื่อเดินเข้าสวน แล้วเข้าไปใกล้ต้นไม้',7000);setTimeout(yay,900)};
- $('act').onclick=()=>arrive(G.S.near);$('mini').onclick=$('prog').onclick=bigMap;
+ $('act').onclick=()=>arrive(G.S.near);$('wat').onclick=()=>water(G.S.near);$('wx').onclick=()=>{G.waterEnd();dry()};{const p=$('pour');p.onpointerdown=e=>{e.preventDefault();try{p.setPointerCapture(e.pointerId)}catch(x){}pour(1)};p.onpointerup=p.onpointercancel=p.onlostpointercapture=()=>{if(G.S.wm&&G.S.wm.on)pour(0)};p.oncontextmenu=e=>e.preventDefault()}$('mini').onclick=$('prog').onclick=()=>{if(!wk)bigMap()};
  const dn={},K={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'},upd=()=>{G.S.mx=(dn.r?1:0)-(dn.l?1:0);G.S.my=(dn.u?1:0)-(dn.d?1:0)};
- addEventListener('keydown',e=>{if(dlg.open||!G.S.play)return;G.S.run=e.shiftKey;if(K[e.code]){dn[K[e.code]]=1;upd();e.preventDefault();if(open)closeCard()}else if(e.code=='KeyE'&&G.S.near&&!e.repeat)open==G.S.near?closeCard():arrive(G.S.near);else if(e.code=='Escape'&&open)closeCard()});
- addEventListener('keyup',e=>{G.S.run=e.shiftKey;if(K[e.code]){dn[K[e.code]]=0;upd()}});const stop=()=>{for(const k in dn)dn[k]=0;upd()};addEventListener('blur',stop);dlg.addEventListener('close',()=>{stop();setTimeout(yay,350)});
+ addEventListener('keydown',e=>{if(dlg.open||!G.S.play)return;if(wk){if((e.code=='Space'&&document.activeElement!=$('wx'))||e.code=='KeyR'){e.preventDefault();if(!e.repeat)pour(1);return}if(e.code=='Escape'){G.waterEnd();dry();return}}else if(e.code=='KeyR'&&P[G.S.near]&&!open&&!e.repeat&&!e.ctrlKey&&!e.metaKey){water(G.S.near);return}G.S.run=e.shiftKey;if(K[e.code]){dn[K[e.code]]=1;upd();e.preventDefault();if(open)closeCard()}else if(e.code=='KeyE'&&G.S.near&&!e.repeat)open==G.S.near?closeCard():arrive(G.S.near);else if(e.code=='Escape'&&open)closeCard()});
+ addEventListener('keyup',e=>{if(wk&&(e.code=='Space'||e.code=='KeyR')&&G.S.wm&&G.S.wm.on)pour(0);G.S.run=e.shiftKey;if(K[e.code]){dn[K[e.code]]=0;upd()}});const stop=()=>{for(const k in dn)dn[k]=0;upd()};addEventListener('blur',()=>{stop();if(wk&&G.S.wm&&G.S.wm.on)pour(0,1)});dlg.addEventListener('close',()=>{stop();setTimeout(yay,350)});
  const st=$('stick'),kn=st.firstElementChild;let id=null;const mv=e=>{const r=st.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/46,y=(e.clientY-r.top-r.height/2)/46;const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}kn.style.transform=`translate(${x*46}px,${y*46}px)`;G.S.mx=x;G.S.my=-y};
  st.onpointerdown=e=>{id=e.pointerId;st.setPointerCapture(id);if(open)closeCard();mv(e)};st.onpointermove=e=>{if(e.pointerId==id)mv(e)};st.onpointerup=st.onpointercancel=e=>{if(e.pointerId!=id)return;id=null;kn.style.transform='';G.S.mx=G.S.my=0};halt=()=>{id=null;kn.style.transform='';stop()};
  const me=$('mini').querySelector('.me');setInterval(()=>{if(!G.S.play)return;const[a,b]=meAt();me.style.left=a+'%';me.style.top=b+'%'},120)}
