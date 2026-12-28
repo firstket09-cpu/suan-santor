@@ -19,10 +19,11 @@ button{font-size:17px;color:inherit;cursor:pointer;border:0}
 #start{position:fixed;inset:0;display:grid;align-items:end;justify-items:center;padding:16px;overflow:auto}
 .sheet{width:min(620px,100%);background:var(--paper);border-radius:24px;padding:24px 26px 26px;margin:auto 0 calc(8px + var(--b))}
 #start h1{font-size:clamp(34px,7vw,48px)}#start p{margin:2px 0 14px;color:var(--soft)}
-.kids{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border:0;padding:0;margin:0 0 18px}
+.kids{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;border:0;padding:0;margin:0 0 18px}
 .kids legend{font:600 17px Plex,sans-serif;padding:0;margin-bottom:8px}
 .kids button{padding:0;border-radius:16px;overflow:hidden;background:#e4edca;outline-offset:3px;border:4px solid transparent}
 .kids button[aria-pressed=true]{border-color:var(--leaf)}
+.kids button b{display:block;font-size:16px;line-height:1.5;padding:3px 0 4px;background:var(--paper)}.kids button[aria-pressed=true] b{background:var(--leaf);color:#fff}
 .kids img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%}
 #start .btn.go{width:100%;min-height:56px;font-size:20px}
 .how{font-size:15px;margin:14px 0 0!important}
@@ -34,6 +35,14 @@ button{font-size:17px;color:inherit;cursor:pointer;border:0}
 .mini img,.big img{width:100%;display:block}
 .me{position:absolute;width:26px;height:26px;border-radius:50%;background:#ffd257 no-repeat 50% 7%/210%;border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 2px 6px #0007;pointer-events:none}
 .big .me{width:44px;height:44px;border-color:#ffd257;z-index:2}
+.tk{position:absolute;width:19px;height:19px;border-radius:50%;background:var(--leaf);border:2px solid #fff;transform:translate(-50%,-50%);box-shadow:0 1px 4px #0006;pointer-events:none}
+.tk:before{content:"";position:absolute;left:50%;top:44%;width:28%;height:56%;border:solid var(--gold);border-width:0 2.5px 2.5px 0;transform:translate(-50%,-50%) rotate(42deg);box-sizing:border-box}
+.tk.nw{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{0%{transform:translate(-50%,-50%) scale(0)}}
+dialog:has(.yay){width:min(480px,calc(100% - 20px))}
+.yay{text-align:center;position:relative;overflow:hidden}.yay h2{margin:0!important;font-size:34px!important}.yay p{margin:6px 0 18px}.yay .av{display:block;width:150px;height:150px;margin:4px auto 12px;border-radius:50%;object-fit:cover;object-position:50% 8%;background:#e4edca;border:6px solid var(--gold)}
+.yay .row{justify-content:center}.yay .row .btn:first-child{flex-basis:100%}
+.lf{position:absolute;top:-30px;width:14px;height:22px;border-radius:100% 0;background:var(--c);animation:fall var(--t) var(--d) ease-in both;pointer-events:none}@keyframes fall{to{transform:translate(var(--x),620px) rotate(620deg);opacity:.2}}
+@media(prefers-reduced-motion:reduce){.lf{display:none}.tk.nw{animation:none}}
 .act{position:absolute;left:50%;bottom:calc(26px + var(--b));transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;align-items:center;width:max-content;max-width:calc(100% - 24px)}
 .act .btn{min-height:54px;font-size:19px;padding:8px 28px;background:var(--gold);color:#33260a;box-shadow:0 4px 16px #1e321455}.act .btn:hover{background:#ffdf85}
 kbd{font:600 14px Plex,sans-serif;background:#33260a;color:var(--gold);border-radius:6px;padding:1px 8px;margin-left:10px}
@@ -58,7 +67,7 @@ dialog .in h2{font-size:28px;margin-right:56px}
 .big button.p:after{content:"";position:absolute;inset:-7px -4px}
 .big button.p:hover{background:#fdf0cf}
 .big button.p.on,.key .on{background:var(--leaf);color:#fff}.big button.p.on:before,.key .on:before{content:"";display:inline-block;width:6px;height:11px;border:solid var(--gold);border-width:0 3px 3px 0;transform:rotate(42deg);margin:0 9px 2px 1px}
-.big button.p.pl,.key .pl{background:var(--gold);color:#33260a}
+.big button.p.pl,.key .pl{background:var(--gold);color:#33260a}.big button.p.pl.on:before{border-color:var(--leaf)}
 .key{display:flex;flex-wrap:wrap;gap:6px 8px;margin:6px 0 0}.key span{font:600 14px/26px Plex,sans-serif;border-radius:13px;padding:0 11px;background:#fff;box-shadow:0 0 0 1px #cfd6b6}
 .foot{display:flex;justify-content:center;margin-top:18px}
 @media(max-width:600px){.big{width:calc(100% - 4px)}.big button.p{font-size:13.5px;padding:0 9px;height:27px;line-height:27px}.big button.p.on:before{width:5px;height:9px;margin-right:7px}dialog .in{padding:14px 16px 18px}.foot .btn{width:100%}}
@@ -75,29 +84,40 @@ textarea{width:100%;font:inherit;border:2px solid #b9c39c;border-radius:14px;pad
 <button class="btn go" id="go">เข้าสวน</button><p class="how" id="how"></p></div></div>
 <div class="hud" id="hud" hidden>
 <button class="prog" id="prog"></button>
-<button class="mini" id="mini" aria-label="เปิดแผนที่ใหญ่"><img src="img/map.jpg" alt=""><span class="me"></span></button>
+<button class="mini" id="mini" aria-label="เปิดแผนที่ใหญ่"><img src="img/map.jpg" alt=""><span id="tks"></span><span class="me"></span></button>
 <div class="act"><div class="tip" id="tip" role="status"></div><button class="btn" id="act" hidden></button></div>
 <div class="stick" id="stick" hidden><i></i></div></div>
 <aside class="card" id="card" hidden aria-live="polite"></aside>
 <dialog id="dlg"></dialog>
-<script src="three.js"></script><script src="data.js"></script><script src="signs.js"></script><script src="garden.js"></script>
+<script src="three.js?v=3"></script><script src="data.js?v=3"></script><script src="signs.js?v=3"></script><script src="garden.js?v=3"></script>
 <script>
 const $=i=>document.getElementById(i),ks=Object.keys(P),TT=matchMedia('(pointer:coarse)').matches||new URLSearchParams(location.search).has('touch');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-const KEY='suan-santor-v1';let sv={got:[],kid:0};try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.got))sv={got:o.got.filter(k=>P[k]),kid:o.kid|0}}catch(e){}
+const KEY='suan-santor-v1';let sv={got:[],kid:0,seen:[],yay:0};try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.got))sv={got:o.got.filter(k=>P[k]),kid:o.kid|0,seen:Array.isArray(o.seen)?o.seen.filter(k=>k=='book'||k=='sep'):[],yay:o.yay?1:0}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(sv))}catch(e){}};
 let G,open=null,tipT=0;
 const tip=(t,ms=4500)=>{$('tip').textContent=t;$('tip').hidden=!t;clearTimeout(tipT);if(t&&ms)tipT=setTimeout(()=>$('tip').hidden=true,ms)};
 const NAME={book:'เปิดหนังสือ',sep:'อ่านป้ายพอเพียง',map:'ดูแผนที่สวน'};
-function near(k){const a=$('act');if(!k){a.hidden=true;return}a.hidden=false;a.innerHTML=esc(P[k]?'ดูข้อมูล'+P[k].n:NAME[k])+(TT?'':'<kbd>E</kbd>')}
+/* เดินไปถึงแล้วนับว่าพบ และขึ้นติ๊กถูกบนแผนที่ */
+let nt=0,pend=false,last=null;
+const been=k=>sv.got.includes(k)||sv.seen.includes(k);
+const ticks=nw=>[...sv.got,...sv.seen].map(k=>{const o=G.ob[k],q=G.mp(o.x,o.z,.6);return`<span class="tk${k==nw?' nw':''}" style="left:${q[0]}%;top:${q[1]}%"></span>`}).join('');
+const mini=nw=>{$('tks').innerHTML=ticks(nw)};
+function found(k){if(been(k)||!(P[k]||k=='book'||k=='sep'))return;(P[k]?sv.got:sv.seen).push(k);save();mini(k);if(!P[k])return;last=k;G.done(k);prog();const n=sv.got.length;tip(`พบ${P[k].n}แล้ว ${n} จาก ${ks.length} ต้น`,3500);if(n==ks.length&&!sv.yay){pend=true;setTimeout(yay,1200)}}
+function yay(){if(!pend||open||dlg.open||!G.S.play)return;pend=false;sv.yay=1;save();halt();
+ const C=['#2f7d32','#ffd257','#79b555','#e58fb4','#f08a2c'];
+ modal(`${Array.from({length:22},(_,i)=>`<i class="lf" style="left:${(i*37)%100}%;--c:${C[i%5]};--t:${2.4+i%4*.5}s;--d:${i%7*.22}s;--x:${(i%5-2)*22}px"></i>`).join('')}<div class="yay"><img class="av" src="${G.PIC[sv.kid]}" alt=""><h2>ยินดีด้วย!</h2><p><b>คุณสำรวจสวนสานต่อครบ ${ks.length} ต้นแล้ว</b><br>ขอบคุณที่มาเดินเรียนรู้พรรณไม้กับพวกเรา</p><div class="row"><button class="btn" id="yq">ตอบคำถามท้ายสวน</button>${last?`<button class="btn alt" id="yi">ดูข้อมูล${P[last].n}</button>`:''}<button class="btn alt" id="yw">เดินเล่นต่อ</button></div></div>`);
+ $('yq').onclick=quiz;$('yw').onclick=()=>dlg.close();if($('yi'))$('yi').onclick=()=>{dlg.close();show(last)}}
+let halt=()=>{};
+function near(k){clearTimeout(nt);if(k&&!been(k)&&G&&G.S.play)nt=setTimeout(()=>{if(G.S.near==k)found(k)},450);const a=$('act');if(!k){a.hidden=true;return}a.hidden=false;a.innerHTML=esc(P[k]?'ดูข้อมูล'+P[k].n:NAME[k])+(TT?'':'<kbd>E</kbd>')}
 function arrive(k){if(k=='map')return bigMap();if(k)show(k)}
 function prog(){const n=sv.got.length;$('prog').innerHTML=`<b>พบแล้ว ${n} จาก ${ks.length} ต้น</b><span class="bar">${ks.map((k,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;$('prog').setAttribute('aria-label',`พบแล้ว ${n} จาก ${ks.length} ต้น เปิดรายการต้นไม้`)}
-function closeCard(){$('card').hidden=true;open=null;document.body.classList.remove('open');$('w').firstChild&&document.activeElement&&document.activeElement.blur()}
-function show(k){open=k;const c=$('card');let h='<button class="x" id="cx">ปิด</button>';
+function closeCard(){$('card').hidden=true;open=null;document.body.classList.remove('open');$('w').firstChild&&document.activeElement&&document.activeElement.blur();setTimeout(yay,350)}
+function show(k){open=k;found(k);const c=$('card');let h='<button class="x" id="cx">ปิด</button>';
  if(k=='book')h+=`<div class="in"><h2>พฤกษาชาติไม้ประดับ</h2><p>หนังสือที่เป็นจุดเริ่มต้นของสวนนี้ อ่านได้ทั้งเล่มบนเว็บ</p><a class="btn" href="${BOOK}" target="_blank" rel="noopener">อ่านหนังสือ</a></div>`;
  else if(k=='sep')h+=`<div class="in"><h2>สวนนี้พอเพียงอย่างไร</h2><p>${esc(IDEA)}</p>${SEP.map(s=>`<p><b>${esc(s[0])}</b><br>${esc(s[1])}</p>`).join('')}</div>`;
- else{const p=P[k],nw=!sv.got.includes(k);if(nw){sv.got.push(k);save();G.done(k);prog()}const n=sv.got.length,left=ks.filter(q=>!sv.got.includes(q));
- h+=`<img src="img/${k}.jpg" alt="${p.src?'ตัวอย่าง':''}${p.n}${p.src?'':'ในโรงเรียน'}"><div class="in">${nw?`<span class="new">พบต้นที่ ${n} แล้ว</span>`:''}<h2>${p.n}</h2><dl><dt>ชื่อวิทยาศาสตร์</dt><dd><i>${esc(p.s)}</i></dd><dt>ชื่อสามัญ</dt><dd>${p.c}</dd></dl><b>ประโยชน์</b><ul>${p.use.map(u=>`<li>${u}</li>`).join('')}</ul>`+
+ else{const p=P[k],n=sv.got.length,left=ks.filter(q=>!sv.got.includes(q));
+ h+=`<img src="img/${k}.jpg" alt="${p.src?'ตัวอย่าง':''}${p.n}${p.src?'':'ในโรงเรียน'}"><div class="in"><span class="new">พบแล้ว ${n} จาก ${ks.length} ต้น</span><h2>${p.n}</h2><dl><dt>ชื่อวิทยาศาสตร์</dt><dd><i>${esc(p.s)}</i></dd><dt>ชื่อสามัญ</dt><dd>${p.c}</dd></dl><b>ประโยชน์</b><ul>${p.use.map(u=>`<li>${u}</li>`).join('')}</ul>`+
  (p.out?'<p>ต้นนี้มีป้ายข้อมูลในโรงเรียน แต่ไม่ได้อยู่บนป้ายผังสวน</p>':'')+
  (p.src?`<p class="cr">${p.chk?'ชนิดเทียบจากชื่อบนผัง รอทีมยืนยันกับต้นจริง<br>':''}ข้อมูลเรียบเรียงจาก <a href="${p.src[1]}" target="_blank" rel="noopener">${p.src[0]}</a><br>รูปตัวอย่าง ไม่ใช่ต้นในโรงเรียน: <a href="${p.ph[2]}" target="_blank" rel="noopener">${p.ph[0]}, Wikimedia Commons</a>, <a href="${p.ph[3]}" target="_blank" rel="noopener">${p.ph[1]}</a>, ครอปภาพ</p>`:'')+
  `<div class="row">${left.length?'<button class="btn" id="cn">เดินต่อ</button>':'<button class="btn" id="cq">ตอบคำถามท้ายสวน</button>'}<a class="btn alt" href="${BOOK}" target="_blank" rel="noopener">อ่านต่อในหนังสือ</a></div></div>`}
@@ -107,8 +127,8 @@ const dlg=$('dlg');function modal(h){dlg.innerHTML='<button class="x" id="dx">�
 const face=()=>`background-image:url(${G.PIC[sv.kid]})`,meAt=()=>{const[a,b]=G.mp(G.S.x,G.S.z,.6);return[Math.max(4,Math.min(96,a)),Math.max(4,Math.min(97,b))]};
 const PIN={tako:[0,3],kaew:[5.4,0],phutkhao:[5.2,.2],phaengphuai:[4.7,-2],daoruang:[.7,3.2],faek:[.9,-3.8],khoi:[0,2.4],mok:[0,3],khem:[0,3.1],yangna:[-5.4,.2],book:[0,2],sep:[4.6,-.3],start:[6.4,30.8]};
 function bigMap(){const[a,b]=meAt(),n=sv.got.length;
- const pin=k=>{const d=PIN[k]||[0,3.2],o=G.ob[k],q=k=='start'?G.mp(...d):G.mp(o.x+d[0],o.z+d[1]),pl=!P[k];return`<button class="p ${pl?'pl':sv.got.includes(k)?'on':''}" data-k="${k}" style="left:${q[0]}%;top:${q[1]}%" ${!pl&&sv.got.includes(k)?`aria-label="${P[k].n} พบแล้ว"`:''}>${pl?{book:'หนังสือ',sep:'พอเพียง',start:'ทางเข้า'}[k]:P[k].n}</button>`};
- modal(`<h2>แผนที่สวน</h2><p style="margin:2px 0 0">แตะป้ายเพื่อไปที่นั่นทันที</p><div class="key"><span>ยังไม่พบ</span><span class="on">พบแล้ว</span><span class="pl">จุดเรียนรู้</span></div><div class="big"><img src="img/map.jpg" alt="แผนที่สวนสานต่อ มองจากด้านบน" width="1200" height="1371" style="height:auto">${[...ks,'book','sep','start'].map(pin).join('')}<span class="me" style="left:${a}%;top:${b}%;${face()}"></span></div>
+ const pin=k=>{const d=PIN[k]||[0,3.2],o=G.ob[k],q=k=='start'?G.mp(...d):G.mp(o.x+d[0],o.z+d[1]),pl=!P[k];return`<button class="p ${pl?'pl':''} ${been(k)?'on':''}" data-k="${k}" style="left:${q[0]}%;top:${q[1]}%" ${been(k)?`aria-label="${pl?{book:'หนังสือ',sep:'พอเพียง'}[k]:P[k].n} ไปมาแล้ว"`:''}>${pl?{book:'หนังสือ',sep:'พอเพียง',start:'ทางเข้า'}[k]:P[k].n}</button>`};
+ modal(`<h2>แผนที่สวน</h2><p style="margin:2px 0 0">${n==ks.length?`ไปมาครบ ${n} ต้นแล้ว`:`ไปมาแล้ว ${n} จาก ${ks.length} ต้น`} แตะป้ายเพื่อไปที่นั่นทันที</p><div class="key"><span>ยังไม่พบ</span><span class="on">พบแล้ว</span><span class="pl">จุดเรียนรู้</span></div><div class="big"><img src="img/map.jpg" alt="แผนที่สวนสานต่อ มองจากด้านบน" width="1200" height="1371" style="height:auto">${[...ks,'book','sep','start'].map(pin).join('')}<span class="me" style="left:${a}%;top:${b}%;${face()}"></span></div>
  <div class="foot"><button class="btn" id="qz" ${n<3?'disabled':''}>${n<3?`พบอีก ${3-n} ต้นเพื่อตอบคำถามท้ายสวน`:'ตอบคำถามท้ายสวน'}</button></div>`);
  dlg.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{dlg.close();closeCard();G.warp(e.dataset.k)});$('qz').onclick=quiz}
 /* คำถามท้ายสวน: ไม่ส่งข้อมูลออกไปไหน คำตอบอยู่ในเครื่องผู้ชม */
@@ -117,22 +137,22 @@ function quiz(){modal(`<h2>คำถามท้ายสวน</h2><p>ไม่
  <label for="qa">1. วันนี้รู้จักต้นไม้อะไรเพิ่ม</label><textarea id="qa" maxlength="160">${esc(ans.a)}</textarea><label for="qb">2. จะนำไปใช้ที่บ้านหรือในชุมชนอย่างไร</label><textarea id="qb" maxlength="200">${esc(ans.b)}</textarea><p id="qe" role="alert" style="margin:8px 0;color:#a32020"></p><button class="btn" id="qk">ทำการ์ดคำตอบ</button>`);
  dlg.querySelectorAll('.who button').forEach(e=>e.onclick=()=>{ans.who=e.textContent;dlg.querySelectorAll('.who button').forEach(x=>x.setAttribute('aria-pressed',x==e))});
  $('qa').oninput=e=>ans.a=e.target.value;$('qb').oninput=e=>ans.b=e.target.value;$('qk').onclick=()=>{if(!ans.who||!ans.a.trim()||!ans.b.trim()){$('qe').textContent='เลือกว่าเป็นใคร และตอบให้ครบทั้ง 2 ข้อ';return}result()}}
-function result(){const c=document.createElement('canvas');c.width=1080;const g=c.getContext('2d'),F='Plex,"Leelawadee UI",sans-serif',wr=(t,w)=>{const o=[];for(const par of t.trim().split(/\n+/)){const s=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter('th',{granularity:'word'}).segment(par)].map(x=>x.segment):[...par];let l='';for(const x of s){if(g.measureText(l+x).width>w&&l){o.push(l.trim());l=x}else l+=x}if(l.trim())o.push(l.trim())}return o};
+function result(){const c=document.createElement('canvas');c.width=1080;const g=ALIGN(c.getContext('2d')),F='Plex,"Leelawadee UI",sans-serif',wr=(t,w)=>{const o=[];for(const par of t.trim().split(/\n+/)){const s=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter('th',{granularity:'word'}).segment(par)].map(x=>x.segment):[...par];let l='';for(const x of s){if(g.measureText(l+x).width>w&&l){o.push(l.trim());l=x}else l+=x}if(l.trim())o.push(l.trim())}return o};
  g.font='600 42px '+F;const A=wr(ans.a,880),B=wr(ans.b,880),H=470+A.length*62+110+B.length*62+70;c.height=H;g.fillStyle='#23562d';g.fillRect(0,0,1080,H);g.fillStyle='#fffdf5';g.beginPath();g.roundRect(40,220,1000,H-260,40);g.fill();
  g.textBaseline='middle';g.fillStyle='#ffd257';g.font='600 76px '+F;g.fillText('สวนสานต่อ',60,90);g.fillStyle='#fff';g.font='600 36px '+F;g.fillText('โรงเรียนแสนศิริอนุสรณ์',62,164);g.textAlign='right';g.fillText(new Date().toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'}),1020,164);g.fillText(`พบต้นไม้ ${sv.got.length} จาก ${ks.length} ต้น`,1020,96);g.textAlign='left';
  let y=290;const T=(t,s,col,dy)=>{g.font=`600 ${s}px `+F;g.fillStyle=col;g.fillText(t,100,y);y+=dy};T('ผู้ชม: '+ans.who,38,'#56634d',90);T('รู้จักต้นไม้เพิ่ม',36,'#2f7d32',64);A.forEach(l=>T(l,42,'#24301f',62));y+=40;T('จะนำไปใช้',36,'#2f7d32',64);B.forEach(l=>T(l,42,'#24301f',62));
  const u=c.toDataURL('image/png');modal(`<h2>การ์ดคำตอบของฉัน</h2><img class="out" src="${u}" alt="การ์ดคำตอบ"><p>บันทึกรูปนี้ หรือแคปหน้าจอ แล้วส่งให้ทีมสวนสานต่อ</p><div class="row"><a class="btn" id="sv" href="${u}" download="สวนสานต่อ-คำตอบ.png">บันทึกรูป</a><button class="btn alt" id="bk">แก้คำตอบ</button><button class="btn alt" id="rs">เริ่มใหม่สำหรับคนถัดไป</button></div>`);
- $('bk').onclick=quiz;$('rs').onclick=()=>{sv.got.forEach(G.undone);sv.got=[];ans={who:'',a:'',b:''};save();prog();dlg.close();closeCard();G.warp('start')}}
+ $('bk').onclick=quiz;$('rs').onclick=()=>{sv.got.forEach(G.undone);sv.got=[];sv.seen=[];sv.yay=0;pend=false;last=null;mini();ans={who:'',a:'',b:''};save();prog();dlg.close();closeCard();G.warp('start')}}
 function boot(){try{G=makeGarden($('w'),{near,arrive})}catch(e){console.error(e);$('go').disabled=true;$('how').textContent='เครื่องนี้เปิดภาพ 3 มิติไม่ได้ ลองเปิดด้วย Chrome หรือ Safari รุ่นใหม่';return}
- window.G=G;sv.got.forEach(G.done);prog();const kd=$('kids');sv.kid=Math.max(0,Math.min(3,sv.kid));G.setKid(sv.kid);G.KIDS.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',k.n);b.setAttribute('aria-pressed',i==sv.kid);b.innerHTML=`<img alt="" src="${G.PIC[i]}">`;b.onclick=()=>{sv.kid=i;save();G.setKid(i);kd.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j))};kd.append(b)});
+ window.G=G;sv.got.forEach(G.done);prog();mini();if(sv.got.length==ks.length&&!sv.yay)pend=true;const kd=$('kids');sv.kid=Math.max(0,Math.min(G.KIDS.length-1,sv.kid));G.setKid(sv.kid);G.KIDS.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',NICK[i]?NICK[i]+' '+k.n:k.n);b.setAttribute('aria-pressed',i==sv.kid);b.innerHTML=`<img alt="" src="${G.PIC[i]}">${NICK[i]?`<b>${esc(NICK[i])}</b>`:''}`;b.onclick=()=>{sv.kid=i;save();G.setKid(i);kd.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',i==j))};kd.append(b)});
  $('how').textContent=TT?'เดินด้วยวงกลมมุมซ้าย ลากจอเพื่อมองรอบ ๆ หรือแตะต้นไม้เพื่อเดินไปหา':'เดินด้วยปุ่มลูกศรหรือ W A S D กด Shift เพื่อวิ่ง ลากเมาส์เพื่อมองรอบ ๆ หรือคลิกต้นไม้เพื่อเดินไปหา';
- $('go').onclick=()=>{$('start').hidden=true;$('hud').hidden=false;$('mini').querySelector('.me').style.backgroundImage=`url(${G.PIC[sv.kid]})`;G.S.cy=0;G.S.play=true;$('stick').hidden=!TT;document.body.classList.toggle('touch',TT);tip(TT?'เดินเข้าสวน แล้วเข้าไปใกล้ต้นไม้':'กดลูกศรขึ้นเพื่อเดินเข้าสวน แล้วเข้าไปใกล้ต้นไม้',7000)};
+ $('go').onclick=()=>{$('start').hidden=true;$('hud').hidden=false;$('mini').querySelector('.me').style.backgroundImage=`url(${G.PIC[sv.kid]})`;G.S.cy=0;G.S.play=true;$('stick').hidden=!TT;document.body.classList.toggle('touch',TT);tip(TT?'เดินเข้าสวน แล้วเข้าไปใกล้ต้นไม้':'กดลูกศรขึ้นเพื่อเดินเข้าสวน แล้วเข้าไปใกล้ต้นไม้',7000);setTimeout(yay,900)};
  $('act').onclick=()=>arrive(G.S.near);$('mini').onclick=$('prog').onclick=bigMap;
  const dn={},K={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'},upd=()=>{G.S.mx=(dn.r?1:0)-(dn.l?1:0);G.S.my=(dn.u?1:0)-(dn.d?1:0)};
  addEventListener('keydown',e=>{if(dlg.open||!G.S.play)return;G.S.run=e.shiftKey;if(K[e.code]){dn[K[e.code]]=1;upd();e.preventDefault();if(open)closeCard()}else if(e.code=='KeyE'&&G.S.near&&!e.repeat)open==G.S.near?closeCard():arrive(G.S.near);else if(e.code=='Escape'&&open)closeCard()});
- addEventListener('keyup',e=>{G.S.run=e.shiftKey;if(K[e.code]){dn[K[e.code]]=0;upd()}});const stop=()=>{for(const k in dn)dn[k]=0;upd()};addEventListener('blur',stop);dlg.addEventListener('close',stop);
+ addEventListener('keyup',e=>{G.S.run=e.shiftKey;if(K[e.code]){dn[K[e.code]]=0;upd()}});const stop=()=>{for(const k in dn)dn[k]=0;upd()};addEventListener('blur',stop);dlg.addEventListener('close',()=>{stop();setTimeout(yay,350)});
  const st=$('stick'),kn=st.firstElementChild;let id=null;const mv=e=>{const r=st.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/46,y=(e.clientY-r.top-r.height/2)/46;const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}kn.style.transform=`translate(${x*46}px,${y*46}px)`;G.S.mx=x;G.S.my=-y};
- st.onpointerdown=e=>{id=e.pointerId;st.setPointerCapture(id);if(open)closeCard();mv(e)};st.onpointermove=e=>{if(e.pointerId==id)mv(e)};st.onpointerup=st.onpointercancel=e=>{if(e.pointerId!=id)return;id=null;kn.style.transform='';G.S.mx=G.S.my=0};
+ st.onpointerdown=e=>{id=e.pointerId;st.setPointerCapture(id);if(open)closeCard();mv(e)};st.onpointermove=e=>{if(e.pointerId==id)mv(e)};st.onpointerup=st.onpointercancel=e=>{if(e.pointerId!=id)return;id=null;kn.style.transform='';G.S.mx=G.S.my=0};halt=()=>{id=null;kn.style.transform='';stop()};
  const me=$('mini').querySelector('.me');setInterval(()=>{if(!G.S.play)return;const[a,b]=meAt();me.style.left=a+'%';me.style.top=b+'%'},120)}
 /* รอฟอนต์ก่อน เพราะตัวหนังสือบนป้าย 3 มิติวาดครั้งเดียว */
 Promise.race([document.fonts.load('600 40px Plex','สวน'),new Promise(r=>setTimeout(r,4000))]).catch(()=>{}).then(boot);
